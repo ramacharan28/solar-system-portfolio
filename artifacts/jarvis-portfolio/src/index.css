@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-cyan-glow: #00d4ff;
+  --color-cyan-glow-bright: #00f5ff;
+  --color-electric-blue: #0066ff;
+  --color-electric-blue-light: #1a6dff;
+  --color-holo-teal: #00ffcc;
+  --color-purple-subtle: #6600ff;
+  --color-purple-bright: #8833ff;
+  --color-pure-white: #ffffff;
+  --color-panel-bg: rgba(0, 10, 30, 0.7);
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-spin-reverse: spin-reverse 8s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --background: 0 0% 0%; /* Pure Black */
+  --foreground: 191 100% 75%; /* Neon Cyan #00d4ff */
+  --border: 191 100% 50%;
+  --input: 191 100% 25%;
+  --ring: 191 100% 50%;
+
+  --card: 220 100% 6%; /* Deep Navy */
+  --card-foreground: 191 100% 75%;
+  --card-border: 191 100% 50%;
+
+  --popover: 220 100% 6%;
+  --popover-foreground: 191 100% 75%;
+  --popover-border: 191 100% 50%;
+
+  --primary: 191 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --primary-border: 191 100% 50%;
+
+  --secondary: 216 100% 50%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: 216 100% 50%;
+
+  --muted: 220 50% 15%;
+  --muted-foreground: 191 50% 50%;
+  --muted-border: 220 50% 20%;
+
+  --accent: 168 100% 50%; /* Holo Teal */
+  --accent-foreground: 0 0% 0%;
+  --accent-border: 168 100% 50%;
+
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 100% 50%;
+
+  --app-font-sans: 'Rajdhani', sans-serif;
+  --app-font-serif: 'Orbitron', sans-serif;
+  --app-font-mono: 'Space Grotesk', monospace;
+  --radius: 0.25rem; 
+}
+
+.dark {
+  /* Use same colors for dark mode since it's an OS */
+  --background: 0 0% 0%; 
+  --foreground: 191 100% 75%; 
+  --border: 191 100% 50%;
+  --input: 191 100% 25%;
+  --ring: 191 100% 50%;
+
+  --card: 220 100% 6%; 
+  --card-foreground: 191 100% 75%;
+  --card-border: 191 100% 50%;
+
+  --popover: 220 100% 6%;
+  --popover-foreground: 191 100% 75%;
+  --popover-border: 191 100% 50%;
+
+  --primary: 191 100% 50%;
+  --primary-foreground: 0 0% 0%;
+
+  --secondary: 216 100% 50%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 220 50% 15%;
+  --muted-foreground: 191 50% 50%;
+
+  --accent: 168 100% 50%; 
+  --accent-foreground: 0 0% 0%;
+
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-black text-cyan-400 overflow-hidden;
+    /* Force dark mode background and no scrolling */
+    background-color: #000;
+  }
+}
+
+/* Custom animations & Effects */
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff inset;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff inset;
+    opacity: 0.8;
+  }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.3;
+}
+
+.hologram-grid {
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: perspective(500px) rotateX(60deg) scale(2);
+  transform-origin: center top;
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 50px; }
+}
+
+.glow-text {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+}
+
+.panel-bg {
+  background: linear-gradient(135deg, rgba(0, 10, 30, 0.9), rgba(0, 20, 50, 0.8));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1) inset;
+  backdrop-filter: blur(8px);
+}
+
+.crt-flicker {
+  animation: crt 0.15s infinite;
+}
+@keyframes crt {
+  0% { opacity: 0.95; }
+  50% { opacity: 1; }
+  100% { opacity: 0.9; }
+}

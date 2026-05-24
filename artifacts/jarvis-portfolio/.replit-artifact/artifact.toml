@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "JARVIS Portfolio OS"
+version = "1.0.0"
+id = "artifacts/jarvis-portfolio"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25791
+
+[services.development]
+run = "pnpm --filter @workspace/jarvis-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jarvis-portfolio", "run", "build" ]
+publicDir = "artifacts/jarvis-portfolio/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25791"
+BASE_PATH = "/"
