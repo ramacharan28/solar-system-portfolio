@@ -1,0 +1,361 @@
+Build a CINEMATIC FUTURISTIC PORTFOLIO designed as a REAL-TIME 3D SOLAR SYSTEM INTERFACE inspired by:
+
+- futuristic space civilizations
+- interstellar galaxy navigation systems
+- advanced holographic operating systems
+- cinematic sci-fi HUD interfaces
+- AI-powered cosmic environments
+
+The website should NOT feel like a normal portfolio.
+
+It should feel like:
+a REAL AI-powered GALACTIC CONTROL SYSTEM floating in deep space.
+
+==================================================
+CORE CONCEPT
+==================================================
+
+The portfolio is designed as a MASSIVE REALISTIC 3D SOLAR SYSTEM.
+
+At the center:
+A giant glowing ENERGY STAR / COSMIC CORE.
+
+Around it:
+Realistic planets orbiting dynamically through space.
+
+Each planet represents a portfolio section.
+
+NO references to:
+- JARVIS
+- Stark Industries
+- Iron Man
+- Marvel
+
+The entire branding must be ORIGINAL and SOLAR SYSTEM based.
+
+==================================================
+MAIN EXPERIENCE
+==================================================
+
+When the website opens:
+
+STEP 1:
+Start with a FULL BLACK SCREEN.
+
+Slowly activate:
+- stars
+- holographic scanlines
+- cosmic fog
+- blue ambient glow
+- floating particles
+- deep space atmosphere
+- neural energy waves
+
+STEP 2:
+The central cosmic core slowly powers on.
+
+Add:
+- plasma energy
+- rotating scanner rings
+- volumetric glow
+- energy pulse waves
+- rotating segmented circles
+- magnetic field effects
+- solar flare animations
+
+STEP 3:
+AI assistant text appears realistically in center.
+
+Text sequence:
+
+"Hii there..."
+(wait)
+
+"How are you doing today?"
+(wait)
+
+"This is Rama Charan's portfolio."
+(wait)
+
+"Initializing solar navigation system..."
+(wait)
+
+"AI systems online."
+(wait)
+
+"How may I assist you today?"
+
+The text should:
+- type character-by-character
+- glow cyan
+- flicker holographically
+- animate smoothly
+- feel like a real futuristic AI assistant
+
+==================================================
+SOLAR SYSTEM DESIGN
+==================================================
+
+The portfolio should function as a REALISTIC 3D SOLAR SYSTEM.
+
+CENTER:
+Massive glowing ENERGY STAR / COSMIC REACTOR.
+
+PLANETS:
+Orbit dynamically around the central star.
+
+Each planet represents:
+
+- ABOUT
+- SKILLS
+- PROJECTS
+- EXPERIENCE
+- RESUME
+- CONTACT
+
+Optional planets:
+- HACKATHONS
+- CERTIFICATIONS
+- AI LAB
+- ACHIEVEMENTS
+
+==================================================
+MAKE THE SOLAR SYSTEM REALISTIC
+==================================================
+
+The planets should NOT look like flat circles.
+
+Each planet must have:
+- realistic spherical depth
+- shadows
+- atmospheric glow
+- realistic textures
+- reflections
+- volumetric lighting
+- realistic shading
+- glowing atmosphere
+- rotating motion
+- subtle planetary rings on some planets
+
+The planets should feel:
+like REAL celestial bodies floating through space.
+
+==================================================
+TRUE 3D DEPTH
+==================================================
+
+Create cinematic depth using:
+
+- perspective camera
+- parallax movement
+- depth blur
+- layered rendering
+- dynamic scaling
+- orbit spacing
+
+Closer planets:
+- larger
+- brighter
+- sharper
+
+Far planets:
+- smaller
+- darker
+- slightly blurred
+
+==================================================
+REALISTIC ORBITS
+==================================================
+
+Planets should revolve naturally.
+
+Add:
+- orbital trails
+- motion blur
+- glowing orbit paths
+- elliptical orbits
+- dynamic orbit speed
+- smooth physics-based motion
+
+==================================================
+CENTER COSMIC CORE
+==================================================
+
+The center reactor/star must feel:
+like a REAL STAR mixed with a futuristic AI energy source.
+
+Add:
+- solar flares
+- plasma energy
+- rotating magnetic rings
+- layered holographic rings
+- volumetric bloom
+- heat distortion
+- glowing pulse effects
+- energy streams
+- rotating tick marks
+- scanner sweeps
+- holographic reflections
+
+The core should illuminate nearby planets dynamically.
+
+==================================================
+SPACE ENVIRONMENT
+==================================================
+
+Make space feel:
+deep, cinematic, immersive, and alive.
+
+Add:
+- nebula clouds
+- galaxies
+- star clusters
+- drifting particles
+- cosmic fog
+- holographic dust
+- moving telemetry
+- neural connection lines
+- ambient glow
+- subtle lens flares
+- volumetric lighting
+
+The screen should NEVER feel empty or bland.
+
+==================================================
+HUD SYSTEMS
+==================================================
+
+Add futuristic holographic panels floating in space.
+
+LEFT SIDE:
+- CPU LOAD
+- AI SYNC
+- MEMORY
+- POWER SYSTEMS
+- SIGNAL
+- NETWORK
+
+RIGHT SIDE:
+- EVENT LOG
+- WEATHER
+- AUDIO VISUALIZER
+- THREAT SCAN
+- SYSTEM STATUS
+- AI PROCESSING
+
+TOP BAR:
+- SYSTEM VERSION
+- live clock
+- coordinates
+- ONLINE status
+- sync %
+- stability %
+- encryption active
+
+BOTTOM:
+- waveform animation
+- diagnostics
+- ping
+- thread count
+- neural activity
+- reactor stability
+
+==================================================
+PLANET INTERACTIONS
+==================================================
+
+When hovering a planet:
+- orbit glows brighter
+- nearby particles react
+- planet enlarges slightly
+- holographic tooltip appears
+- central core pulses
+- scanner sweep intensifies
+
+When clicking:
+- cinematic camera zoom
+- smooth transition
+- holographic module opens
+- section appears like futuristic AI panel
+
+==================================================
+CAMERA SYSTEM
+==================================================
+
+Camera should:
+- drift subtly in space
+- respond to mouse movement
+- create cinematic immersion
+- create real 3D depth
+- rotate slightly during transitions
+- zoom dynamically into planets
+
+The user should feel:
+like floating inside a futuristic galaxy.
+
+==================================================
+VISUAL QUALITY
+==================================================
+
+Use:
+- cinematic lighting
+- bloom effects
+- volumetric fog
+- holographic glow
+- HDR-style highlights
+- ambient reflections
+- cyan neon lighting
+- realistic shadows
+
+==================================================
+PORTFOLIO CONTENT
+==================================================
+
+Portfolio owner:
+Rama Charan
+
+Roles:
+- AI Engineer
+- Full Stack Developer
+- Computer Vision Enthusiast
+- Hackathon Team Leader
+
+Projects:
+- Lifestyle Analysis App
+- AI Interview Preparation Assistant
+- College Event Management System
+- OCR systems
+- Sign Language Recognition
+
+==================================================
+IMPORTANT
+==================================================
+
+DO NOT:
+- use flat circles
+- leave empty black space
+- make the UI minimal
+- make planets cartoonish
+- create static backgrounds
+- use Marvel branding
+- use Stark Industries branding
+- use JARVIS branding
+
+DO:
+- make the interface alive
+- create cinematic immersion
+- fill the screen with intelligent detail
+- make planets realistic
+- create believable AI system activity
+- make everything subtly animated
+- make the solar system feel massive and real
+
+==================================================
+FINAL GOAL
+==================================================
+
+The final result should feel like:
+
+A REAL 3D AI-controlled SOLAR SYSTEM,
+where every planet is an interactive futuristic portfolio module for Rama Charan,
+floating inside a cinematic living galaxy.

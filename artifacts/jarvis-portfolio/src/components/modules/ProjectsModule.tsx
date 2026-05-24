@@ -46,7 +46,7 @@ export function ProjectsModule() {
       
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex justify-between items-end border-b border-cyan-500/30 pb-4">
-          <h2 className="text-2xl font-display font-bold glow-text tracking-widest">MISSION FILES</h2>
+          <h2 className="text-2xl font-display font-bold glow-text tracking-widest">PROJECT ARCHIVES</h2>
           <div className="text-xs font-mono text-[#00ffcc]">
             FILES :: 5 ENCRYPTED
           </div>

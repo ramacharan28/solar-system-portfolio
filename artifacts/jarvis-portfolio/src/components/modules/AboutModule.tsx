@@ -13,7 +13,7 @@ export function AboutModule() {
       
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex justify-between items-end border-b border-cyan-500/30 pb-4">
-          <h2 className="text-2xl font-display font-bold glow-text tracking-widest">OPERATOR PROFILE</h2>
+          <h2 className="text-2xl font-display font-bold glow-text tracking-widest">COSMIC PROFILE</h2>
           <div className="text-xs font-mono text-[#00ffcc] space-y-1 text-right">
             <div>STATUS :: ACTIVE</div>
             <div>OPERATOR :: ONLINE</div>

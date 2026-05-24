@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function StartupSequence({ onComplete }: { onComplete: () => void }) {
@@ -12,7 +12,7 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
     "CHECKING NEURAL SYSTEMS...",
     "INITIALIZING HUD INTERFACE...",
     "ESTABLISHING CONNECTION...",
-    "CALIBRATING REACTOR CORE...",
+    "CALIBRATING STAR CORE...",
     "ENCRYPTION VERIFIED...",
     "AUTHENTICATION SUCCESSFUL...",
     "AI CORE ONLINE..."
@@ -22,7 +22,8 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
     "Hii there...",
     "How are you doing today?",
     "This is Rama Charan's portfolio.",
-    "Initializing JARVIS portfolio system...",
+    "Initializing solar navigation system...",
+    "AI systems online.",
     "How may I assist you today?"
   ];
 
@@ -79,7 +80,7 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
 
       <div className="relative z-10 w-full max-w-3xl flex flex-col items-center justify-center p-8">
         
-        {/* Reactor Core expansion */}
+        {/* Cosmic Star formation */}
         <motion.div
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: step === 0 ? 0.5 : 1, opacity: 1 }}
@@ -91,16 +92,22 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: step === 0 ? 0.8 : 2, opacity: step === 0 ? 1 : 0 }}
             transition={{ duration: 1.5, ease: "easeOut", repeat: step === 0 ? 0 : Infinity }}
-            className="absolute inset-0 rounded-full border border-cyan-400/50"
+            className="absolute inset-0 rounded-full border-2 border-cyan-400/80 shadow-[0_0_20px_#00d4ff]"
           />
           <motion.div
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: step === 0 ? 0.9 : 1.5, opacity: step === 0 ? 1 : 0 }}
             transition={{ duration: 1.5, ease: "easeOut", delay: 0.5, repeat: step === 0 ? 0 : Infinity }}
-            className="absolute inset-0 rounded-full border border-cyan-300/30"
+            className="absolute inset-0 rounded-full border border-cyan-300/60 shadow-[0_0_15px_#00d4ff]"
           />
-          <div className="w-32 h-32 absolute rounded-full border-4 border-cyan-400 shadow-[0_0_50px_#00d4ff] z-10" />
-          <div className="w-16 h-16 bg-cyan-400 rounded-full shadow-[0_0_30px_#ffffff] animate-pulse z-20" />
+          <motion.div
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ scale: step === 0 ? 1 : 2.5, opacity: step === 0 ? 1 : 0 }}
+            transition={{ duration: 2, ease: "easeOut", delay: 0.2, repeat: step === 0 ? 0 : Infinity }}
+            className="absolute inset-0 rounded-full border border-blue-400/40"
+          />
+          <div className="w-32 h-32 absolute rounded-full border-4 border-cyan-400 shadow-[0_0_60px_#00d4ff] z-10 bg-cyan-900/20" />
+          <div className="w-16 h-16 bg-white rounded-full shadow-[0_0_50px_#ffffff,0_0_100px_#00d4ff] animate-pulse z-20" />
         </motion.div>
 
         {/* Boot Logs */}

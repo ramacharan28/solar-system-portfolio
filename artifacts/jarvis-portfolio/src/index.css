@@ -164,8 +164,6 @@
   top: 0; left: 0; right: 0; bottom: 0;
   pointer-events: none;
   z-index: 0;
-  transform: perspective(500px) rotateX(60deg) scale(2);
-  transform-origin: center top;
   animation: grid-move 20s linear infinite;
 }
 

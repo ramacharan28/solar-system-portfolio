@@ -1,4 +1,3 @@
-import React from 'react';
 import { useFluctuatingValue } from '../hooks/useFluctuatingValue';
 
 export function DataPanel() {
@@ -6,15 +5,15 @@ export function DataPanel() {
   const packets = useFluctuatingValue(14500, 500, 2000);
   
   const eventLogs = [
-    "[SYS] Neural net recalibrated",
-    "[SEC] Firewall AES-256 active",
-    "[SYS] Operator biometric matched",
-    "[NET] Quantum link established",
-    "[UI] Holographic arrays stabilized"
+    "[NAV] ORBITAL PATH RECALCULATED",
+    "[SEC] QUANTUM LINK ESTABLISHED",
+    "[SYS] ASTEROID SCAN COMPLETE",
+    "[ENV] SOLAR WIND DETECTED",
+    "[SYS] NAVIGATION SYSTEMS NOMINAL"
   ];
 
   return (
-    <div className="absolute right-6 top-1/2 -translate-y-1/2 w-64 panel-bg p-4 rounded-lg z-30 font-mono text-cyan-400 hidden lg:block">
+    <div className="fixed right-6 top-1/2 -translate-y-1/2 w-64 panel-bg p-4 rounded-lg z-30 font-mono text-cyan-400 hidden lg:block">
       <h3 className="text-sm font-bold tracking-widest border-b border-cyan-500/30 pb-2 mb-4 glow-text">DATA SYSTEMS</h3>
       
       {/* Weather Module */}
