@@ -37,7 +37,7 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
         clearInterval(logInterval);
         setStep(1);
       }
-    }, 200);
+    }, 80);
 
     return () => clearInterval(logInterval);
   }, []);
@@ -61,9 +61,9 @@ export function StartupSequence({ onComplete }: { onComplete: () => void }) {
         charIndex++;
       } else {
         clearInterval(typeInterval);
-        setTimeout(() => setJarvisMsgIndex(prev => prev + 1), 1000); // pause between messages
+        setTimeout(() => setJarvisMsgIndex(prev => prev + 1), 300);
       }
-    }, 40);
+    }, 12);
 
     return () => clearInterval(typeInterval);
   }, [step, jarvisMsgIndex, onComplete]);
