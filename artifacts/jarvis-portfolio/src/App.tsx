@@ -7,6 +7,7 @@ import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { DataPanel } from './components/DataPanel';
 import { SpaceBackground } from './components/SpaceBackground';
 import { SolarSystem } from './components/SolarSystem';
+import { SpaceshipAI } from './components/SpaceshipAI';
 
 import { AboutModule } from './components/modules/AboutModule';
 import { SkillsModule } from './components/modules/SkillsModule';
@@ -58,7 +59,10 @@ export default function App() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-black text-cyan-400 crt-flicker">
-      <SpaceBackground />
+      <div className="fixed inset-0 z-0 bg-[#000510] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,10,40,0.8)_0%,rgba(0,0,10,1)_100%)]" />
+        <div className="absolute inset-0 hologram-grid opacity-30" />
+      </div>
       <SolarSystem mousePos={mousePos} activeModule={activeModule} onModuleClick={handleModuleClick} />
       
       <div className="scanlines z-[50]" />
@@ -68,6 +72,8 @@ export default function App() {
         <DiagnosticsPanel />
         <DataPanel />
       </div>
+
+      <SpaceshipAI activeModule={activeModule} />
 
       <div className="absolute inset-0 flex items-center justify-center z-[50] pointer-events-none">
         {/* Active Module Panel */}
@@ -83,9 +89,6 @@ export default function App() {
         </div>
       </div>
 
-      <div className="absolute bottom-16 left-1/2 -translate-x-1/2 font-mono text-xs text-[#00ffcc] tracking-[0.2em] animate-pulse glow-text text-center w-full z-[40] pointer-events-none">
-        {jarvisMsg}
-      </div>
     </div>
   );
 }

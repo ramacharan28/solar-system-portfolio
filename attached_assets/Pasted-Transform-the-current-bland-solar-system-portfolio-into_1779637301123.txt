@@ -1,0 +1,172 @@
+Transform the current bland solar-system portfolio into an ULTRA CINEMATIC REALISTIC SPACE EXPERIENCE.
+
+Right now:
+- planets look like glowing balls
+- the universe feels empty
+- the scene lacks depth
+- lighting is flat
+- atmosphere is missing
+
+I want the website to feel like:
+INTERSTELLAR + NO MAN'S SKY + CINEMATIC NASA VISUALS.
+
+==================================================
+MAKE THE UNIVERSE FEEL ALIVE
+==================================================
+
+The background should become a MASSIVE cinematic galaxy.
+
+Add:
+- huge nebula clouds
+- glowing galaxies
+- millions of stars
+- asteroid fields
+- cosmic dust
+- volumetric fog
+- cinematic lens flares
+- moving particles
+- distant planets
+- deep-space atmosphere
+
+The universe should NEVER feel empty.
+
+==================================================
+REALISTIC PLANETS
+==================================================
+
+Replace all current planets.
+
+Current planets look like:
+- flat circles
+- glowing balls
+- placeholders
+
+I want:
+- ultra realistic 3D planets
+- detailed textures
+- realistic lighting
+- shadows
+- reflections
+- atmosphere glow
+- planetary rings
+- surface detail
+- depth and realism
+
+Each planet should look unique:
+- Earth-like planet
+- giant gas planet
+- volcanic planet
+- ice planet
+- ringed Saturn-like planet
+- dark mysterious planet
+
+==================================================
+SUN
+==================================================
+
+The center sun should become:
+- massive
+- realistic
+- bright
+- cinematic
+- alive
+
+Add:
+- animated solar flares
+- plasma effects
+- fire textures
+- glowing corona
+- dynamic lighting
+- pulsing energy
+
+The sun should illuminate nearby planets realistically.
+
+==================================================
+SPACESHIP
+==================================================
+
+Add a realistic futuristic spaceship at the bottom center.
+
+The spaceship should:
+- hover in space
+- emit blue engine glow
+- have animated thrusters
+- feel metallic and cinematic
+- move subtly while idle
+
+When website opens:
+spaceship AI should display:
+
+"Hii there, explorer."
+"What do you want to see?"
+"Select a planet to navigate."
+
+Display this inside a holographic floating AI panel.
+
+==================================================
+PLANET NAVIGATION
+==================================================
+
+Each planet represents:
+- ABOUT
+- SKILLS
+- PROJECTS
+- EXPERIENCE
+- RESUME
+- CONTACT
+
+When user clicks a planet:
+- spaceship flies toward it
+- camera follows spaceship
+- stars warp slightly
+- cinematic transition happens
+- selected planet enlarges
+- orbit rings animate
+
+The navigation should feel like:
+REAL SPACE TRAVEL.
+
+==================================================
+VISUAL STYLE
+==================================================
+
+Style inspiration:
+- Interstellar
+- No Man's Sky
+- Mass Effect
+- cinematic sci-fi movies
+- NASA visualizations
+
+Color palette:
+- deep black
+- space blue
+- cyan glow
+- orange solar glow
+- purple nebula tones
+
+==================================================
+IMPORTANT
+==================================================
+
+REMOVE:
+- flat UI
+- bland planets
+- empty space
+- simple circles
+- cheap glowing effects
+
+ADD:
+- cinematic lighting
+- realistic textures
+- atmospheric depth
+- immersive galaxy visuals
+- realistic scale
+- dramatic space ambience
+
+==================================================
+FINAL GOAL
+==================================================
+
+The final website should feel like:
+a REALISTIC INTERACTIVE SPACE EXPLORATION EXPERIENCE
+where users navigate Rama Charan's portfolio through a living cinematic solar system.
