@@ -193,3 +193,18 @@
   50% { opacity: 1; }
   100% { opacity: 0.9; }
 }
+
+@keyframes text-flicker {
+  0%, 100% { opacity: 1; text-shadow: 0 0 5px #00d4ff, 0 0 10px #00d4ff; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; text-shadow: none; }
+  94% { opacity: 1; }
+  96% { opacity: 1; }
+  97% { opacity: 0.3; }
+  98% { opacity: 1; }
+}
+
+.jarvis-text {
+  animation: text-flicker 4s infinite;
+}
+

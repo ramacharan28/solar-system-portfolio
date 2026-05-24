@@ -3,27 +3,33 @@ import { motion } from 'framer-motion';
 
 const projects = [
   {
-    title: "SMART OCR PROJECT",
-    desc: "Intelligent text extraction with anomaly detection",
+    title: "LIFESTYLE ANALYSIS APP",
+    desc: "AI-powered lifestyle pattern analysis platform generating intelligent personal insights",
     status: "ACTIVE",
     access: "AUTHORIZATION REQUIRED"
   },
   {
-    title: "LIFE PATTERN AI",
-    desc: "AI-powered lifestyle analysis platform",
-    status: "STANDBY",
-    access: "AUTHORIZED"
-  },
-  {
-    title: "SIGN LANGUAGE RECOGNITION",
-    desc: "Computer vision gesture recognition with AI tracking",
+    title: "AI INTERVIEW PREPARATION ASSISTANT",
+    desc: "Intelligent interview coaching system with adaptive AI questioning and real-time feedback",
     status: "ACTIVE",
     access: "AUTHORIZED"
   },
   {
-    title: "COLLEGE EVENT SYSTEM",
-    desc: "Full-stack: event registration, QR attendance, admin dashboard",
+    title: "COLLEGE EVENT MANAGEMENT SYSTEM",
+    desc: "Full-stack event platform with event registration, QR attendance, admin dashboard, live updates, real-time management",
     status: "ARCHIVED",
+    access: "AUTHORIZED"
+  },
+  {
+    title: "OCR / COMPUTER VISION SYSTEMS",
+    desc: "Intelligent optical character recognition and computer vision pipeline with anomaly detection",
+    status: "ACTIVE",
+    access: "AUTHORIZED"
+  },
+  {
+    title: "SIGN LANGUAGE RECOGNITION",
+    desc: "Computer vision gesture recognition platform using AI tracking for real-time sign language translation",
+    status: "STANDBY",
     access: "AUTHORIZED"
   }
 ];
@@ -42,11 +48,11 @@ export function ProjectsModule() {
         <div className="flex justify-between items-end border-b border-cyan-500/30 pb-4">
           <h2 className="text-2xl font-display font-bold glow-text tracking-widest">MISSION FILES</h2>
           <div className="text-xs font-mono text-[#00ffcc]">
-            FILES :: 4 ENCRYPTED
+            FILES :: 5 ENCRYPTED
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
           {projects.map((p, i) => (
             <motion.div 
               key={p.title}

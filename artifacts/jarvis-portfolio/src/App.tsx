@@ -7,6 +7,7 @@ import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { DataPanel } from './components/DataPanel';
 import { ModuleNode } from './components/ModuleNode';
 import { ReactorCore } from './components/ReactorCore';
+import { BackgroundLayers } from './components/BackgroundLayers';
 
 import { AboutModule } from './components/modules/AboutModule';
 import { SkillsModule } from './components/modules/SkillsModule';
@@ -21,11 +22,11 @@ export default function App() {
   const [isBooting, setIsBooting] = useState(true);
   const [activeModule, setActiveModule] = useState<ModuleType>(null);
   const [jarvisMsg, setJarvisMsg] = useState("AWAITING OPERATOR INPUT...");
+  const [mousePos, setMousePos] = useState({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+      setMousePos({ x: e.clientX, y: e.clientY });
     };
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
@@ -64,13 +65,14 @@ export default function App() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-black text-cyan-400 crt-flicker">
-      <div className="scanlines" />
-      <div className="hologram-grid" />
+      <BackgroundLayers mouseX={mousePos.x} mouseY={mousePos.y} />
+      
+      <div className="scanlines z-10" />
       
       <div 
         className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300 mix-blend-screen"
         style={{
-          background: 'radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(0, 212, 255, 0.08), transparent 40%)'
+          background: `radial-gradient(800px circle at ${mousePos.x}px ${mousePos.y}px, rgba(0, 212, 255, 0.12), transparent 40%)`
         }}
       />
 
@@ -78,7 +80,7 @@ export default function App() {
       <DiagnosticsPanel />
       <DataPanel />
 
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-0 flex items-center justify-center z-20">
         
         {/* Central Reactor Core */}
         <div className={`transition-opacity duration-500 ${activeModule ? 'opacity-30' : 'opacity-100'}`}>

@@ -1,0 +1,251 @@
+Build a cinematic JARVIS AI portfolio inspired by futuristic HUD systems like Iron Man.
+
+The website should feel like a REAL AI operating system,
+not a normal portfolio website.
+
+==================================================
+STYLE
+==================================================
+
+Theme:
+- black background
+- cyan + blue holographic glow
+- futuristic HUD
+- cinematic AI interface
+- premium sci-fi operating system
+
+Visual inspiration:
+- JARVIS
+- Stark Industries
+- holographic HUD dashboards
+- sci-fi reactor interfaces
+- AI operating systems
+
+==================================================
+MAIN EXPERIENCE
+==================================================
+
+When the website opens:
+
+1. Start with FULLSCREEN BLACK SCREEN
+
+2. Slowly activate the system:
+- scanlines appear
+- particles fade in
+- neural glow activates
+- holographic fog fades in
+- reactor powers on
+
+3. AI text appears realistically:
+
+"Hii there..."
+(wait)
+
+"How are you doing today?"
+(wait)
+
+"This is Rama Charan's portfolio."
+(wait)
+
+"Initializing JARVIS portfolio system..."
+(wait)
+
+"How may I assist you today?"
+
+Text should:
+- type character-by-character
+- glow cyan
+- flicker slightly
+- feel like a real AI assistant
+
+==================================================
+MAIN SCREEN
+==================================================
+
+After boot sequence:
+
+Display a MASSIVE cinematic JARVIS command center.
+
+The page should NEVER feel empty.
+
+The interface should feel:
+- alive
+- dense
+- immersive
+- intelligent
+
+==================================================
+CENTER REACTOR
+==================================================
+
+Create a large center reactor HUD.
+
+Include:
+- multiple rotating rings
+- segmented arcs
+- scanner sweep
+- energy pulse
+- glowing core
+- radar animations
+- rotating markers
+- orbital lines
+- tick marks
+- moving indicators
+- neural pulse effects
+
+The center must feel:
+POWERFUL and ALIVE.
+
+==================================================
+BACKGROUND
+==================================================
+
+Add multiple animated layers:
+
+LAYER 1:
+- holographic perspective grid
+- animated scanlines
+- glowing floor effect
+
+LAYER 2:
+- floating particles
+- AI dust
+- stars
+- drifting holographic dots
+
+LAYER 3:
+- neural pathways
+- moving connection lines
+- animated waveform signals
+- data streams
+
+LAYER 4:
+- cinematic fog
+- bloom lighting
+- subtle blue gradients
+- ambient reactor glow
+
+==================================================
+ADD MANY HUD PANELS
+==================================================
+
+Fill the screen with futuristic floating panels.
+
+LEFT SIDE PANELS:
+- CPU LOAD
+- MEMORY
+- AI SYNC
+- POWER SYSTEM
+- SIGNAL
+- NETWORK
+
+RIGHT SIDE PANELS:
+- EVENT LOG
+- WEATHER
+- AUDIO VISUALIZER
+- THREAT SCAN
+- AI PROCESSING
+- SYSTEM STATUS
+
+BOTTOM PANELS:
+- waveform animation
+- diagnostics
+- thread count
+- network ping
+- loading graphs
+- AI neural activity
+
+TOP BAR:
+- JARVIS version
+- live clock
+- coordinates
+- ONLINE status
+- sync %
+- stability %
+- encryption active
+
+==================================================
+MAIN MENU BUTTONS
+==================================================
+
+Around the reactor place floating holographic buttons:
+
+- ABOUT
+- SKILLS
+- PROJECTS
+- EXPERIENCE
+- RESUME
+- CONTACT
+
+Buttons should:
+- float slightly
+- glow strongly
+- pulse on hover
+- connect with animated orbit lines
+- have holographic ripple effect
+
+When hovering:
+- reactor pulses
+- nearby HUD reacts
+- scanner sweep intensifies
+
+==================================================
+INTERACTIONS
+==================================================
+
+Mouse movement should:
+- create parallax depth
+- move holographic layers slightly
+- affect lighting subtly
+
+Add:
+- hover glow
+- magnetic cursor effect
+- smooth transitions
+- holographic ripple animations
+
+==================================================
+CONTENT
+==================================================
+
+Portfolio owner:
+Rama Charan
+
+Include:
+- AI Engineer
+- Full Stack Developer
+- Computer Vision Enthusiast
+- Hackathon Team Leader
+
+Projects:
+- Lifestyle Analysis App
+- AI Interview Preparation Assistant
+- College Event Management System
+- OCR / CV systems
+- Sign Language Recognition
+
+==================================================
+IMPORTANT
+==================================================
+
+DO NOT:
+- leave empty black spaces
+- use static UI
+- make it minimal
+- make it flat
+
+DO:
+- fill the interface with intelligent detail
+- create cinematic depth
+- make every section animated
+- create believable AI system activity
+- make the UI look technologically advanced
+
+==================================================
+FINAL GOAL
+==================================================
+
+The final result should feel like:
+
+Tony Stark's REAL JARVIS operating system,
+converted into a futuristic portfolio for Rama Charan.
