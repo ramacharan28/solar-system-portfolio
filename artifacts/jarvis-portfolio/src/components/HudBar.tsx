@@ -1,163 +1,159 @@
 import { useState, useEffect } from 'react';
+import type { ModuleType } from '../App';
+import { PLANETS, SECTION_LABELS } from '../config/planets';
 import { useFluctuatingValue } from '../hooks/useFluctuatingValue';
 
-export function HudBar() {
-  const [time, setTime] = useState(new Date().toLocaleTimeString());
-  const starCoreStability = useFluctuatingValue(97.5, 0.8, 3000);
-  const orbitalSync = useFluctuatingValue(96.7, 1.2, 2500);
-  const neuralSync = useFluctuatingValue(98.6, 0.6, 4000);
-  const power = useFluctuatingValue(100, 0, 5000);
+const NAV_SECTIONS: { mod: NonNullable<ModuleType>; label: string }[] = [
+  { mod: 'ABOUT', label: 'MERCURY · ABOUT' },
+  { mod: 'SKILLS', label: 'VENUS · SKILLS' },
+  { mod: 'PROJECTS', label: 'EARTH · PROJECTS' },
+  { mod: 'EXPERIENCE', label: 'MARS · EXPERIENCE' },
+  { mod: 'RESUME', label: 'JUPITER · RESUME' },
+  { mod: 'CONTACT', label: 'NEPTUNE · CONTACT' },
+];
 
-  const [waveHeights, setWaveHeights] = useState([40, 70, 55, 85, 50, 65, 45, 75]);
+interface HudBarProps {
+  activeModule: ModuleType;
+  onNavigate: (mod: ModuleType) => void;
+}
+
+export function HudBar({ activeModule, onNavigate }: HudBarProps) {
+  // Fluctuating values for real-time telemetry diagnostics
+  const stability = useFluctuatingValue(98.4, 0.4, 3000);
+  const orbitalSync = useFluctuatingValue(99.1, 0.3, 2000);
+  const neuralSync = useFluctuatingValue(98.8, 0.6, 4000);
+  const power = useFluctuatingValue(100.0, 0.0, 5000);
+
+  const [telemetryWaves, setTelemetryWaves] = useState([30, 60, 45, 80, 55, 70, 40, 65]);
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const wave = setInterval(() => {
-      setWaveHeights(prev => prev.map(() => 20 + Math.random() * 70));
+    const interval = setInterval(() => {
+      setTelemetryWaves((prev) => prev.map(() => 15 + Math.random() * 75));
     }, 180);
-    return () => clearInterval(wave);
+    return () => clearInterval(interval);
   }, []);
+
+  const activePlanet = PLANETS.find((p) => p.section === activeModule);
 
   return (
     <>
-      {/* ── TOP BAR ── */}
-      <div className="fixed top-0 left-0 right-0 z-40 flex items-start justify-between px-5 pt-3 pointer-events-none">
-
-        {/* Top-left: branding */}
-        <div className="flex flex-col">
-          <span style={{
-            fontFamily: 'Orbitron, sans-serif',
-            fontSize: '22px',
-            fontWeight: 700,
-            color: '#ffffff',
-            letterSpacing: '0.15em',
-            textShadow: '0 0 12px rgba(0,212,255,0.6), 0 0 24px rgba(0,212,255,0.3)',
-            lineHeight: 1.1,
-          }}>
+      {/* 1. TOP HUD HEADER BAR */}
+      <div className="fixed top-0 left-0 right-0 z-40 flex items-start justify-between px-6 pt-5 pointer-events-none select-none font-mono">
+        {/* Top Left: Title & Logo */}
+        <div className="flex flex-col border-l-2 border-cyan-500/50 pl-3">
+          <span className="text-xl font-display font-black tracking-widest text-white glow-text leading-none">
             RAMA CHARAN
           </span>
-          <span style={{
-            fontFamily: 'Orbitron, sans-serif',
-            fontSize: '10px',
-            color: '#00d4ff',
-            letterSpacing: '0.3em',
-            textShadow: '0 0 8px #00d4ff',
-            marginTop: '2px',
-          }}>
-            — SOLAR NAVIGATION —
+          <span className="text-[8px] font-mono text-cyan-400/80 tracking-[0.42em] mt-1.5 uppercase">
+            SOLAR NAVIGATION SYSTEM
           </span>
         </div>
 
-        {/* Top-right: status */}
-        <div style={{
-          fontFamily: 'Orbitron, sans-serif',
-          fontSize: '10px',
-          color: '#00d4ff',
-          textAlign: 'right',
-          lineHeight: 1.8,
-          textShadow: '0 0 6px rgba(0,212,255,0.5)',
-        }}>
-          <div className="flex items-center justify-end gap-2">
-            <span style={{ color: '#88ff88', textShadow: '0 0 8px #00ff44' }}>ONLINE</span>
-            <div style={{
-              width: 8, height: 8, borderRadius: '50%',
-              background: '#00ff44',
-              boxShadow: '0 0 8px #00ff44',
-              animation: 'pulse 2s infinite',
-            }} />
+        {/* Top Right: System Status Diagnostics */}
+        <div className="glass-hud px-4 py-2.5 rounded border border-cyan-500/10 text-[9px] text-cyan-400 tracking-wider space-y-1">
+          <div className="flex items-center justify-end gap-2 mb-1 border-b border-cyan-500/10 pb-1">
+            <span className="text-emerald-400 font-bold">ONLINE</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] animate-pulse" />
           </div>
-          <div>STAR CORE STABILITY : {starCoreStability.toFixed(1)}%</div>
-          <div>ORBITAL SYNC : {orbitalSync.toFixed(1)}%</div>
+          <div>CORE_STB : {stability.toFixed(1)}%</div>
+          <div>ORB_SYNC : {orbitalSync.toFixed(1)}%</div>
         </div>
       </div>
 
-      {/* ── BOTTOM BAR ── */}
+      {/* 2. BOTTOM FLIGHT COMMAND HUB */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between px-5 py-2"
+        className="fixed bottom-0 left-0 right-0 z-40 px-6 py-4 font-mono select-none"
         style={{
-          background: 'linear-gradient(to top, rgba(0,5,20,0.95), rgba(0,5,20,0.6))',
-          borderTop: '1px solid rgba(0,212,255,0.2)',
-          backdropFilter: 'blur(4px)',
+          background: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 100%)',
+          borderTop: '1px solid rgba(0, 212, 255, 0.15)',
+          backdropFilter: 'blur(12px)',
         }}
       >
-        {/* Left: systems */}
-        <div style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '10px', color: '#00d4ff' }}>
-          <div className="flex items-center gap-3 mb-1">
-            {/* Mini waveform */}
-            <div className="flex items-end gap-[2px]" style={{ height: 16 }}>
-              {waveHeights.map((h, i) => (
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 max-w-[100vw]">
+          
+          {/* Bottom Left: Power & Diagnostics waves */}
+          <div className="flex items-center gap-4 text-[9px] text-cyan-400 min-w-[180px]">
+            {/* Visualizer telemetry bars */}
+            <div className="flex items-end gap-[1.5px]" style={{ height: '14px' }}>
+              {telemetryWaves.map((h, i) => (
                 <div
                   key={i}
                   style={{
-                    width: 2,
+                    width: '2px',
                     height: `${h}%`,
-                    background: '#00d4ff',
-                    boxShadow: '0 0 4px #00d4ff',
+                    backgroundColor: '#00d4ff',
+                    boxShadow: '0 0 3px rgba(0,212,255,0.4)',
                     transition: 'height 0.18s ease',
                   }}
                 />
               ))}
             </div>
-            <div className="flex items-center gap-1">
-              <div style={{
-                width: 6, height: 6, borderRadius: '50%',
-                background: '#00ff44',
-                boxShadow: '0 0 6px #00ff44',
-              }} />
-              <span style={{ color: '#aaffaa' }}>SYSTEMS: ACTIVE</span>
+            {/* Power diagnostics */}
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span>WARP_PWR</span>
+                <span className="font-bold text-white">{Math.round(power)}%</span>
+              </div>
+              <div className="w-24 h-1 border border-cyan-500/20 rounded-sm overflow-hidden bg-black/50">
+                <div
+                  className="h-full bg-gradient-to-r from-blue-600 to-cyan-400"
+                  style={{ width: `${power}%` }}
+                />
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span>POWER: {Math.round(power)}%</span>
-            <div style={{
-              width: 48, height: 8,
-              border: '1px solid #00d4ff',
-              borderRadius: 2,
-              overflow: 'hidden',
-              boxShadow: '0 0 4px rgba(0,212,255,0.3)',
-            }}>
-              <div style={{
-                width: `${power}%`,
-                height: '100%',
-                background: 'linear-gradient(to right, #0044ff, #00d4ff)',
-              }} />
+
+          {/* Bottom Center: Interactive Flight Deck (Warp Selectors) */}
+          <div className="flex flex-col items-center gap-1.5 flex-1 max-w-2xl">
+            {/* Telemetry Status Line */}
+            <div className="flex items-center gap-2 text-[9px] tracking-[0.2em] font-display">
+              {activeModule ? (
+                <>
+                  <span className="text-[#00ffcc] glow-text animate-pulse">WARP LOCKED</span>
+                  <span className="text-cyan-400/40">·</span>
+                  <span className="text-white font-bold">{activePlanet?.displayName}</span>
+                  <span className="text-cyan-400/40">·</span>
+                  <span className="text-cyan-400">{SECTION_LABELS[activeModule].toUpperCase()}</span>
+                </>
+              ) : (
+                <span className="text-cyan-400/60 uppercase">WARP DRIVE DISENGAGED · SELECT PLANETARY DESTINATION</span>
+              )}
+            </div>
+
+            {/* Quick warp flight buttons */}
+            <div className="flex flex-wrap justify-center gap-1.5">
+              {NAV_SECTIONS.map(({ mod, label }) => (
+                <button
+                  key={mod}
+                  type="button"
+                  onClick={() => onNavigate(mod)}
+                  className="hud-nav-btn text-[8px] py-1 px-2.5 tracking-widest font-display font-medium rounded border border-cyan-500/20 bg-black/40 hover:bg-cyan-500/10 hover:border-cyan-500/60 transition-all cursor-pointer"
+                  data-active={activeModule === mod}
+                  aria-pressed={activeModule === mod}
+                >
+                  {label}
+                </button>
+              ))}
+
+              {/* De-select target button to return ship to solar overview */}
+              {activeModule && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate(null)}
+                  className="text-[8px] py-1 px-3 tracking-widest font-display font-bold border border-rose-500/30 bg-rose-950/20 text-rose-400 hover:bg-rose-500/20 hover:text-white transition-all rounded cursor-pointer"
+                  aria-label="Disengage Warp"
+                >
+                  DISENGAGE WARP
+                </button>
+              )}
             </div>
           </div>
-        </div>
 
-        {/* Center: warp button */}
-        <div style={{
-          fontFamily: 'Orbitron, sans-serif',
-          fontSize: '12px',
-          color: '#00d4ff',
-          textShadow: '0 0 8px #00d4ff, 0 0 16px rgba(0,212,255,0.5)',
-          letterSpacing: '0.2em',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-        }}>
-          <span style={{ color: 'rgba(0,212,255,0.6)', fontSize: '16px' }}>◀◀</span>
-          SELECT A PLANET TO ENGAGE WARP
-          <span style={{ color: 'rgba(0,212,255,0.6)', fontSize: '16px' }}>▶▶</span>
-        </div>
-
-        {/* Right: neural sync */}
-        <div style={{
-          fontFamily: 'Orbitron, sans-serif',
-          fontSize: '10px',
-          color: '#00d4ff',
-          textAlign: 'right',
-          textShadow: '0 0 6px rgba(0,212,255,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-        }}>
-          <span>NEURAL SYNC : {neuralSync.toFixed(1)}%</span>
-          <span style={{ fontSize: '16px' }}>🌐</span>
+          {/* Bottom Right: Neural Telemetry */}
+          <div className="text-right text-[9px] text-cyan-400 tracking-wider min-w-[150px] space-y-0.5">
+            <div>NEURAL_SYNC : {neuralSync.toFixed(1)}%</div>
+            <div className="text-[7px] text-cyan-500/50 uppercase">AUTO_CALIBRATION :: STANDBY</div>
+          </div>
         </div>
       </div>
     </>

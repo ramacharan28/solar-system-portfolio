@@ -144,32 +144,46 @@
     to bottom,
     rgba(255,255,255,0),
     rgba(255,255,255,0) 50%,
-    rgba(0,0,0,0.2) 50%,
-    rgba(0,0,0,0.2)
+    rgba(0,0,0,0.15) 50%,
+    rgba(0,0,0,0.15)
   );
-  background-size: 100% 4px;
+  background-size: 100% 3px;
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   pointer-events: none;
-  z-index: 50;
-  opacity: 0.3;
+  opacity: 0.22;
 }
 
-.hologram-grid {
-  background-image: 
-    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  pointer-events: none;
-  z-index: 0;
-  animation: grid-move 20s linear infinite;
+.glass-hud {
+  background: linear-gradient(135deg, rgba(0, 12, 35, 0.75), rgba(0, 20, 50, 0.55));
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.08) inset;
 }
 
-@keyframes grid-move {
-  from { background-position: 0 0; }
-  to { background-position: 0 50px; }
+.hud-nav-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  color: rgba(0, 212, 255, 0.85);
+  background: rgba(0, 20, 50, 0.5);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.hud-nav-btn:hover {
+  color: #fff;
+  border-color: rgba(0, 255, 204, 0.6);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.35);
+}
+
+.hud-nav-btn[data-active='true'] {
+  color: #00ffcc;
+  border-color: #00ffcc;
+  background: rgba(0, 80, 100, 0.45);
+  box-shadow: 0 0 12px rgba(0, 255, 204, 0.3);
 }
 
 .glow-text {
@@ -190,19 +204,5 @@
   0% { opacity: 0.95; }
   50% { opacity: 1; }
   100% { opacity: 0.9; }
-}
-
-@keyframes text-flicker {
-  0%, 100% { opacity: 1; text-shadow: 0 0 5px #00d4ff, 0 0 10px #00d4ff; }
-  92% { opacity: 1; }
-  93% { opacity: 0.4; text-shadow: none; }
-  94% { opacity: 1; }
-  96% { opacity: 1; }
-  97% { opacity: 0.3; }
-  98% { opacity: 1; }
-}
-
-.jarvis-text {
-  animation: text-flicker 4s infinite;
 }
 

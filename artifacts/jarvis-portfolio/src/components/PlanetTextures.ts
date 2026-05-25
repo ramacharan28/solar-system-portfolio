@@ -1,129 +1,365 @@
 import * as THREE from 'three';
 
-export type PlanetType = 'earth' | 'gas' | 'volcanic' | 'ice' | 'ringed' | 'dark';
+export type PlanetType =
+  | 'mercury'
+  | 'venus'
+  | 'earth'
+  | 'mars'
+  | 'gas'
+  | 'volcanic'
+  | 'ice'
+  | 'ringed'
+  | 'uranus'
+  | 'neptune'
+  | 'dark';
+
+// Precomputed table for fast value noise
+const hashTab = new Float32Array(256);
+for (let i = 0; i < 256; i++) {
+  hashTab[i] = Math.random();
+}
+
+function noise(x: number, y: number): number {
+  const xi = Math.floor(x) & 255;
+  const yi = Math.floor(y) & 255;
+  const xf = x - Math.floor(x);
+  const yf = y - Math.floor(y);
+  
+  const u = xf * xf * (3.0 - 2.0 * xf);
+  const v = yf * yf * (3.0 - 2.0 * yf);
+  
+  const hashY0 = hashTab[yi];
+  const hashY1 = hashTab[(yi + 1) & 255];
+  
+  // Custom hash combination that fits in float bounds
+  const n00 = hashTab[Math.abs(Math.floor((xi + hashY0) * 100)) & 255];
+  const n10 = hashTab[Math.abs(Math.floor((xi + 1 + hashY0) * 100)) & 255];
+  const n01 = hashTab[Math.abs(Math.floor((xi + hashY1) * 100)) & 255];
+  const n11 = hashTab[Math.abs(Math.floor((xi + 1 + hashY1) * 100)) & 255];
+  
+  return n00 * (1 - u) * (1 - v) + n10 * u * (1 - v) + n01 * (1 - u) * v + n11 * u * v;
+}
+
+function fbm(x: number, y: number, octaves = 5): number {
+  let value = 0.0;
+  let amplitude = 0.5;
+  let frequency = 1.0;
+  for (let i = 0; i < octaves; i++) {
+    value += amplitude * noise(x * frequency, y * frequency);
+    frequency *= 2.1;
+    amplitude *= 0.48;
+  }
+  return value;
+}
+
+// Convert HSL to RGB helper
+function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+  let r, g, b;
+  if (s === 0) {
+    r = g = b = l; // achromatic
+  } else {
+    const hue2rgb = (p: number, q: number, t: number) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1/3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1/3);
+  }
+  return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+}
 
 export function createPlanetTexture(type: PlanetType): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 256;
+  canvas.width = 1024;
+  canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
-  
-  if (type === 'earth') {
-    // Deep blue ocean base
-    ctx.fillStyle = '#0a2a6e';
-    ctx.fillRect(0, 0, 512, 256);
-    // Add green/brown continent patches
-    ctx.fillStyle = '#2d5a27';
-    // Use irregular ellipses for continents
-    [[100,80,80,50],[200,120,120,40],[320,60,100,60],[420,140,70,45],[60,180,90,35],[260,190,110,50]].forEach(([x,y,w,h]) => {
-      ctx.beginPath(); ctx.ellipse(x,y,w,h,Math.random()*Math.PI,0,Math.PI*2); ctx.fill();
-    });
-    // Subtle cloud wisps
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(Math.random()*512,Math.random()*256,80+Math.random()*60,15+Math.random()*10,Math.random()*Math.PI,0,Math.PI*2);ctx.fill();}
-    // Polar ice caps
-    const topGrad = ctx.createLinearGradient(0,0,0,40);
-    topGrad.addColorStop(0,'rgba(220,240,255,0.8)'); topGrad.addColorStop(1,'transparent');
-    ctx.fillStyle = topGrad; ctx.fillRect(0,0,512,40);
-    const botGrad = ctx.createLinearGradient(0,216,0,256);
-    botGrad.addColorStop(0,'transparent'); botGrad.addColorStop(1,'rgba(220,240,255,0.8)');
-    ctx.fillStyle = botGrad; ctx.fillRect(0,216,512,40);
-  } else if (type === 'gas') {
-    // Jupiter-like bands - orange/tan/brown
-    const colors = ['#c88b3a','#d4a055','#8b5e2a','#e8b87a','#7a4a1a','#cc9944','#6b4019'];
-    const bandHeights = [20,35,25,40,30,28,35,40,23];
-    let y = 0;
-    bandHeights.forEach((h, i) => {
-      const grad = ctx.createLinearGradient(0,y,0,y+h);
-      grad.addColorStop(0, colors[i % colors.length]);
-      grad.addColorStop(1, colors[(i+1) % colors.length]);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, y, 512, h);
-      y += h;
-    });
-    while(y < 256) { ctx.fillStyle = colors[Math.floor(Math.random()*colors.length)]; ctx.fillRect(0,y,512,20); y+=20; }
-    // Great Red Spot
-    ctx.fillStyle = 'rgba(180,60,30,0.6)';
-    ctx.beginPath(); ctx.ellipse(150,130,40,25,0,0,Math.PI*2); ctx.fill();
-    // Swirl effect - lighter streaks
-    ctx.strokeStyle = 'rgba(255,200,100,0.3)';
-    for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(0,40+i*35);ctx.bezierCurveTo(170,30+i*35,340,50+i*35,512,40+i*35);ctx.stroke();}
-  } else if (type === 'volcanic') {
-    // Dark rocky base
-    ctx.fillStyle = '#1a0a00';
-    ctx.fillRect(0,0,512,256);
-    // Lava cracks - glowing orange/red
-    ctx.strokeStyle = '#ff4400'; ctx.lineWidth = 2; ctx.shadowBlur = 8; ctx.shadowColor = '#ff6600';
-    for(let i=0;i<20;i++){
-      ctx.beginPath();
-      ctx.moveTo(Math.random()*512,Math.random()*256);
-      ctx.lineTo(Math.random()*512,Math.random()*256);
-      ctx.stroke();
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const imgData = ctx.createImageData(w, h);
+  const data = imgData.data;
+
+  for (let y = 0; y < h; y++) {
+    const lat = (y / h) * Math.PI; // latitude from 0 (North Pole) to PI (South Pole)
+    const sinLat = Math.sin(lat);
+    for (let x = 0; x < w; x++) {
+      const lon = (x / w) * Math.PI * 2; // longitude from 0 to 2PI
+      
+      // Calculate 3D sphere coordinate to map texture seamlessly
+      const nx = Math.cos(lon) * sinLat;
+      const ny = Math.cos(lat);
+      const nz = Math.sin(lon) * sinLat;
+
+      let r = 0, g = 0, b = 0;
+      const idx = (y * w + x) * 4;
+
+      if (type === 'mercury') {
+        // Craters and gray basalt
+        const base = fbm(nx * 5, ny * 5, 5);
+        const crat = Math.pow(Math.max(0, 1.0 - fbm(nx * 15, ny * 15, 3)), 4.0);
+        const val = Math.floor((0.25 + base * 0.45 - crat * 0.15) * 255);
+        r = g = b = Math.max(20, Math.min(240, val));
+      } 
+      else if (type === 'venus') {
+        // Swirling acidic clouds - domain warped noise
+        const warpX = fbm(nx * 4 + 1.2, ny * 4 + 0.8, 3) * 2.5;
+        const warpY = fbm(nx * 4 + 2.2, ny * 4 + 3.1, 3) * 2.5;
+        const val = fbm(nx * 2 + warpX, ny * 2 + warpY, 5);
+        
+        // Venus yellow-orange Palette
+        r = Math.floor((0.75 + val * 0.25) * 255);
+        g = Math.floor((0.52 + val * 0.35) * 255);
+        b = Math.floor((0.22 + val * 0.15) * 255);
+      } 
+      else if (type === 'earth') {
+        // Land/Sea, Mountains and specular map layout
+        const landNoise = fbm(nx * 3.5, ny * 3.5, 6);
+        const isLand = landNoise > 0.46;
+        
+        // Polar ice caps
+        const distToPole = Math.abs(lat - Math.PI / 2) / (Math.PI / 2); // 1 at equator, 0 at poles
+        const polarCap = distToPole > 0.82 ? (distToPole - 0.82) / 0.18 : 0;
+        
+        if (polarCap > 0.15) {
+          // White ice caps
+          const iceVal = 230 + Math.floor(fbm(nx * 20, ny * 20, 2) * 25);
+          r = g = b = Math.min(255, iceVal);
+        } else if (isLand) {
+          // Lands: forests, desert, mountain shading
+          const humidity = fbm(nx * 6 + 1.0, ny * 6 + 2.0, 3);
+          const elev = (landNoise - 0.46) / 0.54; // normalized elevation
+          
+          if (elev > 0.65) {
+            // Mountain peaks (brown/white)
+            const peak = Math.min(255, 180 + Math.floor(elev * 75));
+            r = peak - 40;
+            g = peak - 60;
+            b = peak - 80;
+          } else if (humidity > 0.48) {
+            // Forest/Grassland (deep green)
+            r = Math.floor(25 + elev * 40);
+            g = Math.floor(88 + humidity * 45);
+            b = Math.floor(35 + elev * 20);
+          } else {
+            // Desert / dry land (golden brown)
+            r = Math.floor(165 + elev * 60);
+            g = Math.floor(138 + humidity * 30);
+            b = Math.floor(92 + elev * 15);
+          }
+        } else {
+          // Deep and shallow ocean
+          const depth = (0.46 - landNoise) / 0.46;
+          r = Math.floor(5 + depth * 15);
+          g = Math.floor(20 + depth * 35);
+          b = Math.floor(95 + depth * 85);
+        }
+      } 
+      else if (type === 'mars') {
+        // Red planet, rusty dust, volcanic Syrtis Major
+        const base = fbm(nx * 4.2, ny * 4.2, 5);
+        const darkPlains = fbm(nx * 2.2 + 5.0, ny * 2.2 + 3.0, 3) > 0.62;
+        
+        // Polar ice caps
+        const distToPole = Math.abs(lat - Math.PI / 2) / (Math.PI / 2);
+        const polarCap = distToPole > 0.88 ? (distToPole - 0.88) / 0.12 : 0;
+        
+        if (polarCap > 0.1) {
+          r = g = b = 240 + Math.floor(Math.random() * 15);
+        } else if (darkPlains) {
+          // Dark patches
+          r = Math.floor((0.35 + base * 0.2) * 200);
+          g = Math.floor((0.25 + base * 0.15) * 160);
+          b = Math.floor((0.2 + base * 0.1) * 130);
+        } else {
+          // Rusty dust red/orange
+          r = Math.floor((0.7 + base * 0.3) * 255);
+          g = Math.floor((0.32 + base * 0.2) * 255);
+          b = Math.floor((0.15 + base * 0.1) * 255);
+        }
+      } 
+      else if (type === 'gas') {
+        // Jupiter-like bands and Great Red Spot (GRS)
+        const warp = fbm(nx * 3.5, ny * 8.5, 4) * 0.18;
+        const distortedY = ny + warp;
+        
+        // Create striations based on sine bands
+        const bandVal = Math.sin(distortedY * 22.0) * 0.5 + 0.5;
+        const noiseVal = fbm(nx * 8.0, distortedY * 20.0, 3);
+        const finalVal = bandVal * 0.45 + noiseVal * 0.55;
+        
+        // Draw bands with orange, cream, and brown HSL mappings
+        const hVal = 24 / 360 + (distortedY * 0.015);
+        const sVal = 0.52 + finalVal * 0.28;
+        const lVal = 0.28 + finalVal * 0.38;
+        
+        [r, g, b] = hslToRgb(hVal, sVal, lVal);
+
+        // Render Great Red Spot procedurally at latitude 135 deg, longitude 220 deg
+        const grsLat = 2.15; // south latitude
+        const grsLon = 3.6; // longitude position
+        const dLat = lat - grsLat;
+        const dLon = lon - grsLon;
+        const distToGRS = Math.sqrt(dLat * dLat * 6.5 + dLon * dLon * 2.8);
+        
+        if (distToGRS < 0.28) {
+          const t = distToGRS / 0.28;
+          // Red oval blending
+          r = Math.floor(mix(190, r, t));
+          g = Math.floor(mix(45, g, t));
+          b = Math.floor(mix(20, b, t));
+        }
+      } 
+      else if (type === 'ringed') {
+        // Saturn-like golden cream striations
+        const warp = fbm(nx * 2.5, ny * 12.0, 3) * 0.08;
+        const distortedY = ny + warp;
+        const bandVal = Math.sin(distortedY * 28.0) * 0.5 + 0.5;
+        const noiseVal = fbm(nx * 6.0, distortedY * 15.0, 3);
+        const finalVal = bandVal * 0.35 + noiseVal * 0.65;
+        
+        const hVal = 34 / 360 + (distortedY * 0.01);
+        const sVal = 0.42 + finalVal * 0.18;
+        const lVal = 0.48 + finalVal * 0.25;
+        
+        [r, g, b] = hslToRgb(hVal, sVal, lVal);
+      } 
+      else if (type === 'uranus') {
+        // Pale cyan-blue smooth ice giant
+        const base = fbm(nx * 1.5, ny * 1.5, 3);
+        r = Math.floor((0.55 + base * 0.1) * 255);
+        g = Math.floor((0.72 + base * 0.1) * 255);
+        b = Math.floor((0.9 + base * 0.08) * 255);
+      } 
+      else if (type === 'neptune') {
+        // Deep blue ice giant with swirling darker spot and white storms
+        const warp = fbm(nx * 3, ny * 3, 3) * 0.15;
+        const finalVal = fbm(nx * 2 + warp, ny * 2 + warp, 5);
+        
+        r = Math.floor((0.08 + finalVal * 0.08) * 255);
+        g = Math.floor((0.2 + finalVal * 0.18) * 255);
+        b = Math.floor((0.68 + finalVal * 0.3) * 255);
+
+        // Add a Dark Spot (Great Dark Spot)
+        const dsLat = 1.9;
+        const dsLon = 4.2;
+        const distToSpot = Math.sqrt((lat - dsLat) * (lat - dsLat) * 4.5 + (lon - dsLon) * (lon - dsLon) * 2.5);
+        if (distToSpot < 0.22) {
+          const t = distToSpot / 0.22;
+          r = Math.floor(mix(10, r, t));
+          g = Math.floor(mix(20, g, t));
+          b = Math.floor(mix(85, b, t));
+        }
+
+        // Add a few bright cloud streaks (scooters)
+        const cloudStreak = fbm(nx * 18.0 + 10, ny * 18.0, 2);
+        if (cloudStreak > 0.7 && Math.abs(lat - 1.8) < 0.5) {
+          const intensity = (cloudStreak - 0.7) / 0.3;
+          r = Math.floor(mix(r, 220, intensity));
+          g = Math.floor(mix(g, 240, intensity));
+          b = Math.floor(mix(b, 255, intensity));
+        }
+      } 
+      else if (type === 'volcanic') {
+        // Volcanic cracking lava
+        const lavaNoise = fbm(nx * 8.0, ny * 8.0, 5);
+        const crack = Math.pow(Math.max(0.0, 1.0 - Math.abs(fbm(nx * 22.0, ny * 22.0, 3) - 0.5) * 2.0), 4.0);
+        
+        if (crack > 0.45) {
+          // Glowing hot lava
+          r = 255;
+          g = Math.floor(80 + crack * 120);
+          b = 0;
+        } else {
+          // Dark cooling basalt crust
+          const base = 25 + Math.floor(lavaNoise * 35);
+          r = base + 15;
+          g = base;
+          b = base - 5;
+        }
+      } 
+      else if (type === 'ice') {
+        // Fractured glacial cracks
+        const base = fbm(nx * 3, ny * 3, 5);
+        const cracks = Math.max(0, 1.0 - Math.abs(fbm(nx * 14, ny * 14, 2) - 0.5) * 2.0);
+        
+        r = Math.floor((0.72 + base * 0.12 - cracks * 0.1) * 255);
+        g = Math.floor((0.88 + base * 0.08 - cracks * 0.05) * 255);
+        b = Math.floor((0.98 + base * 0.02) * 255);
+      }
+      else {
+        // Dark mysterious shadow planet
+        const base = fbm(nx * 6, ny * 6, 4);
+        r = Math.floor((0.15 + base * 0.12) * 255);
+        g = Math.floor((0.08 + base * 0.08) * 255);
+        b = Math.floor((0.25 + base * 0.15) * 255);
+      }
+
+      data[idx] = r;
+      data[idx + 1] = g;
+      data[idx + 2] = b;
+      data[idx + 3] = 255;
     }
-    ctx.shadowBlur = 0;
-    // Lava pools
-    ctx.fillStyle = 'rgba(255,80,0,0.7)';
-    for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(Math.random()*512,Math.random()*256,5+Math.random()*15,0,Math.PI*2);ctx.fill();}
-    // Dark rock texture
-    ctx.fillStyle = 'rgba(60,20,0,0.5)';
-    for(let i=0;i<30;i++){ctx.beginPath();ctx.arc(Math.random()*512,Math.random()*256,3+Math.random()*20,0,Math.PI*2);ctx.fill();}
-  } else if (type === 'ice') {
-    // Icy blue-white base
-    const iceGrad = ctx.createLinearGradient(0,0,512,256);
-    iceGrad.addColorStop(0,'#c8e8ff'); iceGrad.addColorStop(0.5,'#a0d4f0'); iceGrad.addColorStop(1,'#d8f0ff');
-    ctx.fillStyle = iceGrad; ctx.fillRect(0,0,512,256);
-    // Ice cracks - darker blue lines
-    ctx.strokeStyle = 'rgba(100,160,220,0.6)'; ctx.lineWidth = 1;
-    for(let i=0;i<25;i++){
-      ctx.beginPath(); ctx.moveTo(Math.random()*512,Math.random()*256);
-      for(let j=0;j<4;j++){ctx.lineTo(Math.random()*512,Math.random()*256);}
-      ctx.stroke();
-    }
-    // Ice crystal highlights
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-    for(let i=0;i<15;i++){ctx.beginPath();ctx.arc(Math.random()*512,Math.random()*256,2+Math.random()*8,0,Math.PI*2);ctx.fill();}
-  } else if (type === 'ringed') {
-    // Saturn-like sandy/golden
-    const sandGrad = ctx.createLinearGradient(0,0,0,256);
-    sandGrad.addColorStop(0,'#c8a060'); sandGrad.addColorStop(0.3,'#e8c080'); sandGrad.addColorStop(0.7,'#d4aa66'); sandGrad.addColorStop(1,'#b89050');
-    ctx.fillStyle = sandGrad; ctx.fillRect(0,0,512,256);
-    // Subtle bands
-    ctx.strokeStyle = 'rgba(180,140,80,0.4)'; ctx.lineWidth = 8;
-    [60,90,130,170,200,220].forEach(y => { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(512,y); ctx.stroke(); });
-  } else { // dark
-    // Deep purple-black mysterious
-    const darkGrad = ctx.createRadialGradient(256,128,0,256,128,256);
-    darkGrad.addColorStop(0,'#2a0a3a'); darkGrad.addColorStop(1,'#050008');
-    ctx.fillStyle = darkGrad; ctx.fillRect(0,0,512,256);
-    // Glowing veins
-    ctx.strokeStyle = 'rgba(150,0,255,0.6)'; ctx.lineWidth = 1; ctx.shadowBlur = 6; ctx.shadowColor = '#8800ff';
-    for(let i=0;i<15;i++){ctx.beginPath();ctx.moveTo(Math.random()*512,Math.random()*256);ctx.lineTo(Math.random()*512,Math.random()*256);ctx.stroke();}
-    ctx.shadowBlur = 0;
-    // Surface cracks with purple glow
-    ctx.fillStyle = 'rgba(120,0,200,0.3)';
-    for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(Math.random()*512,Math.random()*256,3+Math.random()*12,0,Math.PI*2);ctx.fill();}
   }
-  
-  return new THREE.CanvasTexture(canvas);
+
+  ctx.putImageData(imgData, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 8;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 export function createRingTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512; canvas.height = 64;
+  canvas.width = 1024;
+  canvas.height = 32;
   const ctx = canvas.getContext('2d')!;
-  // Transparent base
-  ctx.clearRect(0,0,512,64);
-  // Ring bands
-  const ringColors = ['rgba(200,170,100,0.6)','rgba(180,150,80,0.4)','rgba(220,190,120,0.7)','rgba(160,130,70,0.3)'];
-  [0,80,180,300,420].forEach((x,i) => {
-    const w = [80,100,120,90,92][i] || 80;
-    const grad = ctx.createLinearGradient(x,0,x+w,0);
-    grad.addColorStop(0,'transparent');
-    grad.addColorStop(0.2, ringColors[i % ringColors.length]);
-    grad.addColorStop(0.8, ringColors[i % ringColors.length]);
-    grad.addColorStop(1,'transparent');
-    ctx.fillStyle = grad;
-    ctx.fillRect(x,0,w,64);
-  });
-  return new THREE.CanvasTexture(canvas);
+  ctx.clearRect(0, 0, 1024, 32);
+
+  // Generate multi-banded rings with gaps (like Cassini Division)
+  for (let x = 0; x < 1024; x++) {
+    const rPos = x / 1024; // radial position
+    let alpha = 0;
+
+    // Outer, middle, inner ring system divisions
+    if (rPos > 0.05 && rPos < 0.45) {
+      // Inner C ring (semi-transparent)
+      alpha = 0.15 + Math.sin(rPos * 180) * 0.08;
+    } else if (rPos > 0.48 && rPos < 0.72) {
+      // Main B ring (dense)
+      alpha = 0.65 + Math.sin(rPos * 300) * 0.22;
+    } else if (rPos > 0.75 && rPos < 0.95) {
+      // Outer A ring (moderate)
+      alpha = 0.35 + Math.sin(rPos * 200) * 0.15;
+    }
+
+    // Add fine division lines
+    const fineLine = Math.sin(rPos * 1200) * 0.12 + 0.88;
+    alpha *= fineLine;
+
+    // Saturate alpha
+    alpha = Math.max(0, Math.min(1.0, alpha));
+
+    // Golden-beige ring dust colors
+    const r = Math.floor(190 + (1.0 - rPos) * 55);
+    const g = Math.floor(165 + (1.0 - rPos) * 40);
+    const b = Math.floor(125 + (1.0 - rPos) * 20);
+
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    ctx.fillRect(x, 0, 1, 32);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function mix(a: number, b: number, t: number) {
+  return a * (1 - t) + b * t;
 }
